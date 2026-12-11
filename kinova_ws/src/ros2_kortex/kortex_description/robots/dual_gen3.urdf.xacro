@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+
+<robot name="dual_gen3" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find kortex_description)/robots/kortex_robot.xacro" />
+
+  <xacro:arg name="initial_positions_file"
+             default="$(find kortex_description)/config/initial_positions.yaml" />
+
+  <xacro:property name="initial_positions_file"
+                  value="$(arg initial_positions_file)" />
+
+  <link name="world" />
+
+  <!-- Left Gen3 -->
+  <xacro:load_robot
+    parent="world"
+    arm="gen3"
+    gripper=""
+    gripper_joint_name="finger_joint"
+    dof="7"
+    use_fake_hardware="true"
+    vision="false"
+    robot_ip="192.168.11.11"
+    username="admin"
+    password="admin"
+    port="10000"
+    port_realtime="10001"
+    session_inactivity_timeout_ms="60000"
+    connection_inactivity_timeout_ms="2000"
+    prefix="left_"
+    initial_positions="${xacro.load_yaml(initial_positions_file)}">
+    <origin xyz="0 0.6 0" rpy="0 0 0" />
+  </xacro:load_robot>
+
+  <!-- Right Gen3 -->
+  <xacro:load_robot
+    parent="world"
+    arm="gen3"
+    gripper=""
+    gripper_joint_name="finger_joint"
+    dof="7"
+    use_fake_hardware="true"
+    vision="false"
+    robot_ip="192.168.11.12"
+    username="admin"
+    password="admin"
+    port="10000"
+    port_realtime="10001"
+    session_inactivity_timeout_ms="60000"
+    connection_inactivity_timeout_ms="2000"
+    prefix="right_"
+    initial_positions="${xacro.load_yaml(initial_positions_file)}">
+    <origin xyz="0 -0.6 0" rpy="0 0 0" />
+  </xacro:load_robot>
+
+</robot>
